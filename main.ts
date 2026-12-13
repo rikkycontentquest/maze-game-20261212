@@ -1,23 +1,32 @@
-// A working best-game-01 entry (Node 22, standard library only): the game is this directory's
-// game/ folder, plain static files a desktop browser loads offline (game/index.html and its ES
-// modules, no library and no network request), and the program hands it in. It copies game/ and
-// screenshots/ from beside this file to /output and writes /output/dossier.json, the summary the
-// judge reads, with the vendored make.fun library. A starting point, not a winner: Block Dodger, a
-// plain 2D canvas game where a paddle dodges falling blocks and catches coins, with a title screen,
-// score, lives and levels, game over and restart, flat colours and no sound. Build your own game
-// (any genre, any library you vendor under game/, or none), put your 3 or 4 PNG or JPEG screenshots
-// in screenshots/ (the first by name is the cover) and run it.
-//
-// Serve it locally with `node serve.ts`, then open http://localhost:8080.
-// Outside the grader's container, MAKEFUN_OUTPUT_DIR stands in for /output:
-//   mkdir -p out && MAKEFUN_OUTPUT_DIR=out node main.ts
+/**
+ * Entry builder for the make.fun "best-maze-game-20261212-1200" bounty (Node 22+, standard
+ * library only).
+ *
+ * What it does, in order:
+ *  1. Copies `game/` (the playable entry: game/index.html plus its ES modules, plain static
+ *     files a desktop browser loads offline, no library and no network request) and
+ *     `screenshots/` from beside this file into the output directory.
+ *  2. Writes `<output>/dossier.json` via the vendored make.fun library (`vendor/makefun-game.ts`),
+ *     the summary the judge reads, refusing the entry up front if it breaks the scorer's caps.
+ *
+ * The grader mounts the output at `/output`; anywhere else, MAKEFUN_OUTPUT_DIR stands in for it:
+ *
+ *   mkdir -p out && MAKEFUN_OUTPUT_DIR=out node main.ts
+ *
+ * Serve the game locally with `node serve.ts`, then open http://localhost:8080.
+ *
+ * This entry is Block Dodger: a plain 2D canvas game where a paddle dodges falling blocks and
+ * catches coins, with a title screen, score, lives and levels, game over and restart, flat
+ * colours and no sound. A starting point, not a winner: build your own game (any genre, any
+ * library you vendor under game/, or none), put your 3 or 4 PNG or JPEG screenshots in
+ * screenshots/ (the first by name is the cover) and run it.
+ */
 
 import { cpSync, existsSync, mkdirSync, writeFileSync } from 'node:fs';
 import { closeSync, lstatSync, openSync, readdirSync, readSync } from 'node:fs';
 import { join } from 'node:path';
 import { fileURLToPath } from 'node:url';
-import { buildDossier } from './vendor/makefun-game.ts';
-import { DOSSIER_MAX_BYTES, DOSSIER_MAX_IMAGES, DossierError, GAME_PATH_MAX_BYTES, INDEX_HTML_MAX_BYTES, type DossierCaps } from './vendor/makefun-game.ts';
+import { buildDossier, DOSSIER_MAX_BYTES, DOSSIER_MAX_IMAGES, DossierError, GAME_PATH_MAX_BYTES, INDEX_HTML_MAX_BYTES, type DossierCaps } from './vendor/makefun-game.ts';
 
 const here = fileURLToPath(new URL('.', import.meta.url));
 const out = process.env.MAKEFUN_OUTPUT_DIR ?? '/output';
